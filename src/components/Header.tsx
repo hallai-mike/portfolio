@@ -9,14 +9,14 @@ export default function Header() {
       </a>
       <header className="site-header page-width">
         <Link className="wordmark" to="/">
-          Mike Hallai
+          <img src="/mark.svg" alt="Mike Hallai" width="56" />
         </Link>
         <div className="header-actions">
           <nav aria-label="Main navigation">
             <Link to="/projects">Work</Link>
             <Link to="/#about">About</Link>
             <Link to="/contact">
-              Let’s talk <span aria-hidden="true">↗</span>
+              Contact <span aria-hidden="true">↗</span>
             </Link>
           </nav>
           <ThemeToggle />

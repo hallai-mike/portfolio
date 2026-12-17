@@ -11,9 +11,8 @@ export default function Footer() {
     >
       {showContactCallout && (
         <>
-          <span className="eyebrow">HAVE SOMETHING IN MIND?</span>
           <Link className="footer-cta" to="/contact">
-            Let’s build something.<span>↗</span>
+            Get in touch<span>↗</span>
           </Link>
         </>
       )}

@@ -1,0 +1,134 @@
+.engineering {
+  border-top: 1px solid var(--rule);
+  padding-block: 5vw 7vw;
+}
+.engineering p {
+  margin-top: 1em;
+}
+.engineering :is(.world, .lap, .techniques) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 5vw;
+}
+.engineering .world {
+  background: #113b33;
+  color: #fff5df;
+  --muted: #d5e4d7;
+  --rule: #fff5df42;
+  border-radius: 14px;
+  padding: 4vw;
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.world figure {
+  margin: 0;
+  text-align: center;
+}
+.world img {
+  width: 100%;
+  max-height: 510px;
+  aspect-ratio: 3/4;
+  object-fit: contain;
+}
+.world figcaption {
+  margin-top: 18px;
+  font-size: 15px;
+}
+.world figcaption::before {
+  content: "";
+  display: inline-block;
+  background: #ff8650;
+  width: 26px;
+  height: 4px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.world dl {
+  margin: 28px 0 0;
+}
+.world dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+}
+.world dd {
+  margin: 0;
+  font:
+    660 clamp(23px, 2.2vw, 38px) Fraunces,
+    serif;
+  white-space: nowrap;
+}
+.engineering .lap {
+  padding-block: 6vw;
+  margin-bottom: 5vw;
+  border-bottom: 1px solid var(--rule);
+}
+.lap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.lap th:first-child,
+.lap caption {
+  text-align: left;
+}
+.lap caption {
+  font-weight: 750;
+}
+.lap th,
+.lap td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.lap thead {
+  font-size: 0.86em;
+  color: var(--muted);
+}
+.lap td:last-child {
+  font-size: 1.35em;
+  font-weight: 750;
+}
+.lap small {
+  margin-top: 12px;
+}
+.engineering .techniques {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+  align-items: start;
+  margin: 40px 0;
+}
+.techniques h3 {
+  font-size: clamp(24px, 2.1vw, 36px);
+}
+@media (max-width: 960px) {
+  .engineering :is(.world, .lap, .techniques) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .engineering .world {
+    padding: 24px;
+  }
+  .world img {
+    max-height: 350px;
+  }
+  .engineering .lap,
+  .engineering {
+    padding-block: 44px;
+  }
+  .engineering .lap {
+    margin-bottom: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .lap table,
+  .world dt {
+    font-size: 14px;
+  }
+  .engineering .text-link {
+    font-size: 15px;
+  }
+}

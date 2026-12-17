@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useForm, ValidationError } from '@formspree/react';
-import './ContactForm.css';
 
 function ContactForm() {
   const [state, handleSubmit] = useForm("xnngvvav");

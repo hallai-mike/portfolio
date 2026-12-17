@@ -1,95 +1,78 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { personalInfo, projects, certifications } from "../data/data";
+import { projects, certifications, personalInfo } from "../data/data";
 import Exhibit from "../components/Exhibit";
 export default function Home() {
   useEffect(() => {
-    document.title = "Mike Hallai — Thoughtful digital products";
+    document.title = "Mike Hallai — Software developer";
   }, []);
-  const featured = ["cart-score", "comic-dreamer", "lucid-query"];
+  const featured = [
+    "borrowed-cars",
+    "group-goose",
+    "cart-score",
+    "comic-dreamer",
+    "lucid-query",
+    "cravey",
+  ]
+    .map((id) => projects.find((p) => p.id === id)!)
+    .filter((p) => !p.stealth)
+    .slice(0, 4);
   return (
     <>
-      <section className="hero page-width">
-        <div className="hero-kicker eyebrow">
-          <span>INDEPENDENT PROJECTS / SELECTED WORK</span>
-          <span>DESIGN + ENGINEERING</span>
-        </div>
-        <div className="hero-statement">
-          <h1>Why isn’t there <br />an app for this?</h1>
-          <img
-            className="hero-avatar"
-            src={`${process.env.PUBLIC_URL}/hero-headshot-soft-light.png`}
-            alt="Mike Hallai"
-            width="300"
-            height="256"
-          />
-        </div>
-      </section>
-      <section
-        id="work"
-        className="page-width work-section"
-        aria-label="Selected work"
-      >
-        <div className="section-rule eyebrow">
-          <span>A FEW THINGS I’VE BUILT</span>
-        </div>
-        {featured.map((id, i) => (
-          <Exhibit
-            key={id}
-            project={projects.find((p) => p.id === id)!}
-            index={i}
-          />
-        ))}
-      </section>
-      <section className="page-width archive">
-        <div className="section-rule eyebrow">
-          <span>MORE EXPLORATIONS</span>
-          <Link to="/projects">ALL PROJECTS ↗</Link>
-        </div>
-        {projects
-          .filter((p) => !p.stealth && !featured.includes(p.id))
-          .map((p) => (
-            <Link className="archive-row" key={p.id} to={`/projects/${p.id}`}>
-              <span>{p.dateRange.start.slice(-4)}</span>
-              <div>
-                <h3>{p.title}</h3>
-                <p>{p.description}</p>
-              </div>
-              <span>↗</span>
-            </Link>
-          ))}
-      </section>
-      <section id="about" className="about page-width">
-        <div>
-          <span className="eyebrow">THE PERSON BEHIND THE PROJECTS</span>
-          <h2>
-            Curiosity in.
-            <br />
-            <em>Good things out.</em>
-          </h2>
-          <img
-            src={`${process.env.PUBLIC_URL}/headshot.png`}
-            alt="Mike Hallai"
-            width="160"
-            height="160"
-          />
-        </div>
-        <div>
-          <p className="about-lead">{personalInfo.about}</p>
+      <section className="hero">
+        <img className="landscape" alt="" src="/art/lakeside.webp" />
+        <div className="page-width intro">
+          <h1>
+            Mike Hallai<span>.</span>
+          </h1>
           <p>
-            These are the things I build outside of my full-time work. A
-            collection of questions, experiments, and ideas that became real
-            products.
+            I’m a software developer building apps, games, and tools for
+            everyday life.
           </p>
+          <a className="solid-link" href="#work">
+            Explore my work <span>↓</span>
+          </a>
+        </div>
+      </section>
+      <section className="page-width work" id="work">
+        <div className="section-head">
+          <h2>Selected work</h2>
+          <Link className="text-link" to="/projects">
+            All projects →
+          </Link>
+        </div>
+        <div className="project-grid">
+          {featured.map((p) => (
+            <Exhibit key={p.id} project={p} />
+          ))}
+        </div>
+      </section>
+      <section className="page-width about" id="about">
+        <img src="/hero-avatar.png" width="260" alt="Mike Hallai" />
+        <div>
+          <h2>About me</h2>
+          <p>
+            I build software outside my day job. Most of my projects start with
+            a question I can’t quite leave alone. How much does it really cost
+            to own a car? Can a group of friends agree on dinner?
+          </p>
+          <p>
+            Sometimes I just want to see if I can build a whole town in a
+            browser.
+          </p>
+          <a className="text-link" href={personalInfo.github}>
+            GitHub ↗
+          </a>{" "}
+          <a className="text-link" href={personalInfo.linkedin}>
+            LinkedIn ↗
+          </a>
           <details>
-            <summary>
-              Credentials & certifications <span>＋</span>
-            </summary>
+            <summary>Credentials & certifications</summary>
             <ul>
               {certifications.map((c) => (
                 <li key={c.id}>
                   {c.name}
-                  <span>{c.issuer}</span>
+                  <small>{c.issuer}</small>
                 </li>
               ))}
             </ul>

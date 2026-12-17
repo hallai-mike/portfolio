@@ -7,7 +7,7 @@ export default function Contact() {
   }, []);
   return (
     <section className="page-width contact-page">
-      <span className="eyebrow">GOOD THINGS START WITH A CONVERSATION</span>
+      <span className="eyebrow">CONTACT</span>
       <h1>
         What’s on
         <br />

@@ -1,4 +1,4 @@
-import { PersonalInfo, Project, Certification } from "../types";
+import type { PersonalInfo, Project, Certification } from "../types";
 
 export const personalInfo: PersonalInfo = {
   name: "Mike Hallai",
@@ -14,8 +14,49 @@ export const personalInfo: PersonalInfo = {
 
 export const projects: Project[] = [
   {
+    id: "borrowed-cars",
+    title: "Borrowed Cars",
+    status: "completed",
+    dateRange: { start: "Dec 2026" },
+    description:
+      "A lakeside town to explore by car, jet ski or plane, right in your browser.",
+    technologies: ["Three.js", "JavaScript", "WebGL 2"],
+    liveUrl: "https://borrowedcars.hallai.me/",
+    images: ["slide", "lawn-final-neighborhood", "flip"].map(
+      (name) => `/project-images/borrowed-cars/${name}.jpg`,
+    ),
+    details: {
+      role: "Game designer & developer",
+      painPoint: "",
+      curiosity: "",
+      idea: "",
+      challenges: "",
+      learnings: "",
+      impact: "",
+    },
+  },
+  {
+    id: "group-goose",
+    title: "Group Goose",
+    status: "on-hold",
+    dateRange: { start: "2026" },
+    description:
+      "A group chat planner for turning “we should hang out” into a date on the calendar.",
+    technologies: ["Product design", "AI", "Group messaging"],
+    images: [],
+    details: {
+      role: "Concept & design",
+      painPoint: "",
+      curiosity: "",
+      idea: "",
+      challenges: "",
+      learnings: "",
+      impact: "",
+    },
+  },
+  {
     id: "cart-score",
-    stealth: true, // Set to false to reveal this app across the site.
+    stealth: true,
     title: "Cart Score",
     status: "completed",
     dateRange: { start: "Jul 2026" },
@@ -108,7 +149,7 @@ export const projects: Project[] = [
   },
   {
     id: "comic-dreamer",
-    stealth: true, // Set to false to reveal this app across the site.
+    stealth: true,
     appStoreUrl:
       "https://apps.apple.com/us/app/comic-dreamer-ai-art/id6760437741",
     marketingUrl: "https://www.dataspringsapps.com/comicdreamer",

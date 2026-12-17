@@ -1,4 +1,16 @@
 export const stories: Record<string, { overview: string; story: string }> = {
+  "borrowed-cars": {
+    overview:
+      "I wanted the drive between destinations to be as much fun as the race. In Wrenmere you can borrow a parked car, take a detour through the woods and end up at a runway with fifteen planes to choose from.",
+    story:
+      "I built the town in Three.js. A stretch of road has to work for a driver, a walking player and a rival trying to pass at speed. Automated checks cover road connections, collisions and entire races. At Kestrel Point, a well-timed run sends the car about 70 meters out over the lake.",
+  },
+  "group-goose": {
+    overview:
+      "Group Goose was an idea for an AI agent you could add to an existing group text to coordinate plans for everyone. It would pick up on suggestions in the conversation, track who’s free, follow up with anyone who hasn’t replied, and confirm the details in the same thread.",
+    story:
+      "I worked out what it would cost to keep Goose in the conversation. Every new plan would bring more messages to process and reminders to send. The numbers didn’t work, so I stopped at the concept before building the service.",
+  },
   "cart-score": {
     overview:
       "Photograph a grocery receipt and get a clearer picture of the whole cart: food scores, plain-English explanations, suggested swaps, and spending insights. Shopping history makes it easy to see how your habits change over time.",
