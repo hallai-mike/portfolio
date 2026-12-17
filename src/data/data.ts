@@ -22,9 +22,17 @@ export const projects: Project[] = [
       "A lakeside town to explore by car, jet ski or plane, right in your browser.",
     technologies: ["Three.js", "JavaScript", "WebGL 2"],
     liveUrl: "https://borrowedcars.hallai.me/",
-    images: ["slide", "lawn-final-neighborhood", "flip"].map(
-      (name) => `/project-images/borrowed-cars/${name}.jpg`,
-    ),
+    images: [
+      "01-sunset-over-the-lake",
+      "02-racing-the-pack",
+      "04-downtown-crossing",
+      "06-palm-boulevard",
+      "12-beach-approach",
+      "09-diner-at-dusk",
+      "10-overwater-bungalows",
+      "18-city-lights",
+      "14-lighthouse-approach",
+    ].map((name) => `/project-images/borrowed-cars/${name}.webp`),
     details: {
       role: "Game designer & developer",
       painPoint: "",
